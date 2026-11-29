@@ -47,7 +47,7 @@ def state(embed=True):
             d["ref"]["verify"] = "Fotoğraf yok"
         models.append(d)
     return {
-        "buildId": "2026-11-29-r03", "doc": DOC, "families": FAMILIES, "modules": MODULES, "options": OPTIONS,
+        "buildId": "2026-11-29-r04", "doc": DOC, "families": FAMILIES, "modules": MODULES, "options": OPTIONS,
         "stages": STAGES, "models": models, "dev": DEV, "months": MONTHS,
         "plan": [dict(id=p[0], product=p[1], task=p[2], owner=p[3], start=p[4], end=p[5], pre=p[6], out=p[7], dec=p[8], risk=p[9], m0=p[10], m1=p[11]) for p in PLAN],
         "bom": [dict(level=b[0], no=b[1], desc=b[2], type=b[3], qty=b[4], unit=b[5], note=b[6]) for b in BOM],

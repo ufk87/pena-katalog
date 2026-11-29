@@ -437,7 +437,7 @@ function supTable(list,withHead){
 }
 function sups(){
   $('#main').innerHTML=`<h1>Tedarikçi Adayları</h1><p class="sub">Komponent bazında Türkiye tedarik araştırması. Fiyat ve stok bilgileri arama sonuçlarından alınmıştır; sipariş öncesi tedarikçiyle teyit edilmelidir.</p>
-  <div class="note">Türkiye'de yetkili distribütör bulunamadı. Prototip için perakende kaynaklar, seri üretim için üreticiyle (KNF, Kamoer, Boxer) doğrudan OEM görüşmesi önerilir. Püskürtme nozülü ≈1–3 bar basınç ister: diyafram pompa püskürtmeye, küçük peristaltik pompa damla/akış dozajına daha uygundur.</div>
+  <div class="note">Endüstriyel ürün hedefi: 24 V fırçasız (BLDC), kimyasala dayanıklı sıvı diyafram pompa. Atomize nozül ≈2–3 bar ister; bu nedenle 1. aday KNF NF 1.25 sınıfıdır (≈300 ml/dk, maks. 6 bar). Thomas 6410/6420 ≈1 bar sürekli basınçla sınırda kalabilir. Türkiye'de resmî KNF/Thomas/Boxer distribütörü doğrulanamadı; seri üretim için üreticiyle doğrudan OEM görüşmesi önerilir. Perakende/hobi pompalar yalnızca tezgâh denemesi içindir, ticari üründe kullanılmaz. Referans MOHN Desipower V'in pompa/sensör/kontrol bilgisi yayımlanmıyor.</div>
   ${supTable(S.suppliers||[],false)}
   <h2>Tedarikçiye sorulacak şartname</h2><div class="panel">${li(S.supplierSpec||[])}</div>`;
 }
