@@ -142,11 +142,11 @@ function modTags(list){return list.map(c=>`<span class="tag ${mod(c)&&mod(c).pha
 function optTags(list){return list.length?list.map(c=>`<span class="tag acc" title="${esc(opt(c)?opt(c).name:c)}">${esc(c)}</span>`).join(''):'<span class="small">—</span>'}
 function verTag(m){if(!hasImg(m))return '<span class="tag warn">Fotoğraf yok</span>';if(verified(m))return '<span class="tag ok">Foto doğrulandı</span>';if(partial(m))return '<span class="tag warn">Foto kısmen eşleşiyor</span>';return '<span class="tag">Foto: '+esc(m.ref.verify||'?')+'</span>'}
 
-const TABS=[['dash','Yönetim Paneli'],['tree','Ürün Ağacı'],['cmp','Model Karşılaştırma'],['mod','Modüler Ürün Ağacı'],['dev','Ürün Geliştirme'],['std','Kodlama Standardı'],['bom','Örnek BOM'],['img','Görsel Referansları']];
+const TABS=[['dash','Yönetim Paneli'],['tree','Ürün Ağacı'],['cmp','Model Karşılaştırma'],['mod','Modüler Ürün Ağacı'],['dev','Ürün Geliştirme'],['std','Kodlama Standardı'],['bom','Örnek BOM'],['sup','Tedarikçiler'],['img','Görsel Referansları']];
 let cur='dash', famFilter='ALL', q='';
 function nav(){ $('#nav').innerHTML=TABS.map(([k,t])=>`<button data-k="${k}" class="${k===cur?'on':''}">${t}</button>`).join(''); }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;render();window.scrollTo(0,0)});
-function render(){nav();const f={dash,tree,cmp,mods,dev,std,bom,imgs}[{dash:'dash',tree:'tree',cmp:'cmp',mod:'mods',dev:'dev',std:'std',bom:'bom',img:'imgs'}[cur]];$('#main').innerHTML='';f();}
+function render(){nav();const f={dash,tree,cmp,mods,dev,std,bom,sups,imgs}[{dash:'dash',tree:'tree',cmp:'cmp',mod:'mods',dev:'dev',std:'std',bom:'bom',sup:'sups',img:'imgs'}[cur]];$('#main').innerHTML='';f();}
 $('#hmeta').innerHTML=`${esc(S.doc.no)} · Rev ${esc(S.doc.rev)} · ${esc(S.doc.date)} · Ürün ağacı, kodlama standardı ve modüler ürün geliştirme sistemi`;
 $('#foot').innerHTML=`${esc(S.doc.company)} · Şirket içi Ar-Ge dokümanı · Rakip görselleri yalnızca iç araştırma amaçlıdır; kamuya açık kullanım için izin/lisans ayrıca değerlendirilmelidir.`+(S._local?' · <a href="#" id="rst">Yerel değişiklikleri sıfırla</a>':'');
 document.addEventListener('click',e=>{if(e.target.id==='rst'){e.preventDefault();if(confirm('Bu tarayıcıda kaydedilen değişiklikler silinsin mi?')){localStorage.removeItem(LS);location.reload();}}});
@@ -281,6 +281,7 @@ function openModel(code){
      <div>Test ihtiyaçları</div><div>${li(m.tests)}</div>
      <div>Notlar</div><div>${esc(m.notes||'—')}</div>
     </div>
+    ${supTable((S.suppliers||[]).filter(x=>x.models.includes(m.code)),true)}
    </div>
   </div>`;
   let pending=null;
@@ -426,6 +427,19 @@ function bom(){
   <div class="grid kpis"><div class="kpi"><b>${n.A}</b><span>Alt montaj (A)</span></div><div class="kpi"><b>${n.M}</b><span>İmalat parçası (M)</span></div><div class="kpi"><b>${n.S}</b><span>Satın alınan kalem (S)</span></div><div class="kpi"><b>${S.bom.filter(b=>b.level===1).length}</b><span>Modül (seviye 1)</span></div></div>
   <div class="tw" style="margin-top:14px"><table class="bom"><tr><th>Seviye</th><th>Kalem no</th><th>Tanım</th><th>Tip</th><th>Miktar</th><th>Birim</th><th>Not</th></tr>
   ${S.bom.map(b=>`<tr class="l${b.level}"><td><span class="lvl">${b.level}</span></td><td class="code" style="padding-left:${8+b.level*16}px">${esc(b.no)}</td><td style="padding-left:${8+b.level*12}px">${esc(b.desc)}</td><td>${esc(b.type)}</td><td>${b.qty}</td><td>${esc(b.unit)}</td><td class="small">${esc(b.note)}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- TEDARİKÇİLER ---------- */
+function supTable(list,withHead){
+  if(!list.length)return '';
+  return `${withHead?'<h3>Tedarikçi adayları <span class="tag warn">teyit edilmedi</span></h3>':''}<div class="tw"><table><tr><th>Komponent</th><th>Firma</th><th>Ürün</th><th>Tip</th><th>Kanal</th><th>Fiyat</th><th>Not</th></tr>
+  ${list.map(x=>`<tr><td class="small">${esc(x.component)}<br>${x.models.map(c=>`<a href="#" data-open="${c}" class="code">${c}</a>`).join(' ')}</td><td><b>${esc(x.company)}</b>${x.url?`<br><a href="${esc(x.url)}" target="_blank" rel="noopener">bağlantı</a>`:''}</td><td class="small">${esc(x.product)}</td><td><span class="tag">${esc(x.type)}</span></td><td class="small">${esc(x.channel)}</td><td class="small">${esc(x.price)}</td><td class="small">${esc(x.note)}</td></tr>`).join('')}</table></div>`;
+}
+function sups(){
+  $('#main').innerHTML=`<h1>Tedarikçi Adayları</h1><p class="sub">Komponent bazında Türkiye tedarik araştırması. Fiyat ve stok bilgileri arama sonuçlarından alınmıştır; sipariş öncesi tedarikçiyle teyit edilmelidir.</p>
+  <div class="note">Türkiye'de yetkili distribütör bulunamadı. Prototip için perakende kaynaklar, seri üretim için üreticiyle (KNF, Kamoer, Boxer) doğrudan OEM görüşmesi önerilir. Püskürtme nozülü ≈1–3 bar basınç ister: diyafram pompa püskürtmeye, küçük peristaltik pompa damla/akış dozajına daha uygundur.</div>
+  ${supTable(S.suppliers||[],false)}
+  <h2>Tedarikçiye sorulacak şartname</h2><div class="panel">${li(S.supplierSpec||[])}</div>`;
 }
 
 /* ---------- GÖRSEL REFERANSLARI ---------- */

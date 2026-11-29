@@ -166,6 +166,7 @@ MODELS = [
      "mohn-gmbh.com resmî ürün sayfası",
      "https://www.mohn-gmbh.com/en/products/hygiene-technology/hand-disinfection/disinfection-device/sensor-standard-1-nozzle.html",
      "Referans akülü/şebekeli tek nozül; PENA hedefi HD-ASM ile ortak pompa-sensör-kart altyapısı."),
+   pump="24 V DC diyafram (püskürtme nozülü için önerilen; ≈1–3 bar çıkış) veya peristaltik dozaj pompası (düşük basınç, damla/akış dozajı), ayarlanabilir püskürtme süresi, doz ≈1,5–3 ml (hedef). Prototipte iki tip nozülle birlikte karşılaştırılacak. Tedarikçi adayları kartın altında.",
    dims="Hedef ≈ 360 × 230 × 540 mm (referans ürün ölçüsü: 360 × 230 × 540 mm, MOHN)"),
  M("PN-HD-020", "HD", "HAND 020", "Duvara monte, çift el dezenfeksiyon ünitesi",
    ["HD-ASM", "EL-ASM", "FR-ASM"],
@@ -346,6 +347,37 @@ MODELS = [
 # Görsel dosyası adları (gorseller/ klasöründe)
 for m in MODELS:
     m["ref"]["file"] = f"{m['code']}_ref.jpg"
+
+# --- Tedarikçi adayları (araştırma 29.11.2026; fiyat/stok arama sonuçlarından, tedarikçiyle teyit edilmedi) ---
+SUPPLIERS = [
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Robotistan", product="24V peristaltik sıvı pompası NKP-DC-S10G (silikon hortum); 12V versiyonu da var",
+      type="Peristaltik", channel="Türkiye perakende – prototip", price="≈434 TL + KDV (24V), ≈302 TL + KDV (12V)",
+      url="https://www.robotistan.com/24v-peristaltik-sivi-pompasi-silikon-tup-nkp-dc-s10g", note="Prototip numunesi. Silikon hortumun alkole uyumu test edilmeli.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Direnc.net (Kamoer markası)", product="Kamoer 12V/24V DC peristaltik dozaj pompaları (0–100 ml/dk, 80 mA – 12V ürün sayfası)",
+      type="Peristaltik", channel="Türkiye perakende – prototip", price="≈344 TL (KDV dahil)",
+      url="https://www.direnc.net/kamoer", note="Seri üretim için Kamoer ile doğrudan OEM görüşmesi önerilir.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Makers Electronics", product="NKP-DA-S06 24V DC peristaltik pompa (maks. ≈38 ml/dk)",
+      type="Peristaltik", channel="Türkiye perakende – prototip", price="—",
+      url="https://makerselectronics.com/?p=403385", note="Üretici sabun dispenserini uygulama alanı olarak sayıyor.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Görsel Elektronik", product="DP-521 diyafram su pompası 12V, 3,5 L/dk",
+      type="Diyafram", channel="Türkiye perakende – prototip", price="—",
+      url="https://gorsuelektronik.com/tr-urun-dp-521-diyafram-su-pompasi-dc-12v-35lmin", note="Debi dozaj için yüksek; kimyasal uyumu belirsiz. Yalnızca basınç/püskürtme denemesi için.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Özhat", product="KNF diyafram sıvı/dozaj pompaları",
+      type="Diyafram", channel="Paralel ithalat (yetkili distribütör değil)", price="Teklif istenmeli",
+      url="https://www.ozhat.com/KNF-T%C3%BCrkiye_Sat%C4%B1%C5%9F%C4%B1_Fiyat%C4%B1-12434", note="Seri üretim adayı marka. KNF ile doğrudan OEM ve Türkiye temsilcisi teyidi önerilir.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Depomer Otomasyon", product="KNF diyafram pompaları",
+      type="Diyafram", channel="Paralel ithalat (yetkili distribütör değil)", price="Teklif istenmeli",
+      url="https://www.depomer.com/KNF-T%C3%BCrkiye-12434?name=KNF", note="Özhat'a alternatif teklif kaynağı.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Meltaş / Yursat / Özhat", product="Masterflex peristaltik pompalar",
+      type="Peristaltik", channel="Paralel ithalat (yetkili distribütör değil)", price="Teklif istenmeli",
+      url="https://www.meltas.com/masterflex/list", note="Laboratuvar sınıfı; OEM dispenser için büyük/pahalı olabilir.", status="Teyit edilmedi"),
+ dict(component="Dozaj pompası (HD-ASM)", models=["PN-HD-010"], company="Boxer GmbH (Almanya)", product="Mini diyafram ve peristaltik pompalar",
+      type="Diyafram / Peristaltik", channel="Üretici – Türkiye temsilcisi bulunamadı", price="Teklif istenmeli",
+      url="https://directindustry.com/prod/boxer-gmbh/product-161158-2345213.html", note="Doğrudan üreticiyle OEM görüşmesi.", status="Teyit edilmedi"),
+]
+SUPPLIER_SPEC = ["24 V DC, kendinden emişli, kuru çalışmaya dayanıklı", "Doz başına ≈1,5–3 ml ve tekrarlanabilirlik değeri",
+                 "Püskürtme nozülünde çıkış basıncı (bar)", "Kimyasal uyum: %70 etanol/izopropanol, kuaterner amonyum (Pharmed/Norprene hortum veya FKM/EPDM diyafram)",
+                 "Çevrim ömrü, IP sınıfı, numune süresi, 100–500 adet fiyatı"]
 
 # --- İlk beş ürün geliştirme durumu ------------------------------------------
 DEV = {

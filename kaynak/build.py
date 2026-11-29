@@ -47,11 +47,11 @@ def state(embed=True):
             d["ref"]["verify"] = "Fotoğraf yok"
         models.append(d)
     return {
-        "buildId": "2026-11-29-r02", "doc": DOC, "families": FAMILIES, "modules": MODULES, "options": OPTIONS,
+        "buildId": "2026-11-29-r03", "doc": DOC, "families": FAMILIES, "modules": MODULES, "options": OPTIONS,
         "stages": STAGES, "models": models, "dev": DEV, "months": MONTHS,
         "plan": [dict(id=p[0], product=p[1], task=p[2], owner=p[3], start=p[4], end=p[5], pre=p[6], out=p[7], dec=p[8], risk=p[9], m0=p[10], m1=p[11]) for p in PLAN],
         "bom": [dict(level=b[0], no=b[1], desc=b[2], type=b[3], qty=b[4], unit=b[5], note=b[6]) for b in BOM],
-        "levels": LEVELS, "compCats": COMP, "partCats": PART, "swNames": SW, "intl": INTL,
+        "suppliers": SUPPLIERS, "supplierSpec": SUPPLIER_SPEC, "levels": LEVELS, "compCats": COMP, "partCats": PART, "swNames": SW, "intl": INTL,
     }
 
 def w_csv(name, header, rows):
@@ -80,6 +80,9 @@ def matrix():
 def img_rows():
     return [[m["code"], m["ref"]["file"], m["ref"]["maker"], m["ref"]["model"], m["ref"]["source"], m["ref"]["url"], m["ref"]["verify"], m["ref"]["diff"]] for m in MODELS]
 IMG_H = ["PENA model kodu", "Fotoğraf dosya adı", "Referans üretici", "Referans ürün", "Kaynak", "Orijinal kaynak bağlantısı", "Fotoğraf doğrulama durumu", "Fark / not"]
+SUP_H = ["Komponent", "Modeller", "Firma", "Ürün", "Tip", "Kanal", "Fiyat (arama sonucu)", "Bağlantı", "Not", "Durum"]
+def sup_rows():
+    return [[x["component"], ", ".join(x["models"]), x["company"], x["product"], x["type"], x["channel"], x["price"], x["url"], x["note"], x["status"]] for x in SUPPLIERS]
 BOM_H = ["Seviye", "Kalem no", "Tanım", "Tip (A/M/S)", "Miktar", "Birim", "Not"]
 PLAN_H = ["No", "Ürün", "Görev", "Sorumlu (rol)", "Başlangıç", "Hedef bitiş", "Ön koşul", "Teslim edilecek çıktı", "Karar noktası", "Teknik risk"]
 
@@ -109,6 +112,7 @@ def xlsx():
     sheet("Gorsel_Referans", IMG_H, img_rows(), [14, 22, 26, 45, 40, 50, 30, 60])
     sheet("Teknik_Kartlar", ["Ürün kodu", "Çalışma prensibi", "Kullanım alanları", "Ana mekanik bileşenler", "Elektrik ve otomasyon", "Pompa ve dozaj", "Sensörler", "Malzeme", "Ölçüler", "Su ve drenaj", "Elektrik bağlantısı", "İmal edilecek parçalar", "Satın alınacak komponentler", "Montaj yöntemi", "Teknik riskler", "Test ihtiyaçları"],
           [[m["code"], m["principle"], m["applications"], " | ".join(m["mech"]), m["elec"], m["pump"], m["sensors"], m["material"], m["dims"], m["water"], m["power"], " | ".join(m["make"]), " | ".join(m["buy"]), m["assembly"], " | ".join(m["risks"]), " | ".join(m["tests"])] for m in MODELS], [14] + [32] * 15)
+    sheet("Tedarikci_Adaylari", SUP_H, sup_rows(), [24, 14, 26, 40, 16, 30, 26, 50, 45, 16])
     sheet("Kodlama_Seviyeleri", ["Kimlik", "Yapı", "Örnek", "Not"], LEVELS, [26, 34, 30, 60])
     wb.save(os.path.join(ROOT, "PENA_Urun_Ana_Veri.xlsx"))
 
@@ -198,6 +202,7 @@ def checks():
         assert set(m["modules"]) <= mc, m["code"]; assert set(m["options"]) <= oc, m["code"]
         assert m["family"] in FAMN
     for c in DEV: assert c in codes
+    for x in SUPPLIERS: assert set(x["models"]) <= set(codes), x["company"]
     bomnos = [b[1] for b in BOM]; assert len(bomnos) == len(set(bomnos)), "BOM kalem no tekrarı"
     print("Kontroller OK: 6 aile, 23 benzersiz model, modül/opsiyon referansları geçerli, BOM kalem no benzersiz")
 
@@ -215,6 +220,7 @@ if __name__ == "__main__":
     h, r = matrix(); w_csv("PENA_Moduler_Urun_Agaci_Matrisi.csv", h, r)
     w_csv("PENA-BR-700-G_Ornek_Cok_Seviyeli_BOM.csv", BOM_H, BOM)
     w_csv("PENA_Gorsel_Referans_Listesi.csv", IMG_H, img_rows())
+    w_csv("PENA_Tedarikci_Adaylari.csv", SUP_H, sup_rows())
     w_csv("PENA_Ilk_Bes_Urun_Takvim.csv", PLAN_H, [p[:10] for p in PLAN])
     xlsx(); md_standard(); md_plan()
     print("Tamam.")
