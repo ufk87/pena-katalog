@@ -1,0 +1,20 @@
+﻿No;Ürün;Görev;Sorumlu (rol);Başlangıç;Hedef bitiş;Ön koşul;Teslim edilecek çıktı;Karar noktası;Teknik risk
+T01;Genel;Kodlama standardı PENA-STD-001 ve PDM klasör yapısının devreye alınması;Proje Yöneticisi;01.12.2026;31.12.2026;—;Onaylı standart, SolidWorks şablonları;Standart onayı;Ekip uyumu
+T02;PN-HD-020;Rakip analizi + 3–5 müşteri ihtiyaç görüşmesi;Ar-Ge Müh. (Mekanik) + Satış;01.12.2026;15.01.2027;—;İhtiyaç raporu;—;Az sayıda görüşme
+T03;PN-HD-020;HD-ASM teknik şartname ve fonksiyon şeması;Ar-Ge Müh. (Mekanik + Elektrik);15.12.2026;31.01.2027;T02;Şartname, P&ID, elektrik blok şeması;Şartname onayı;Gereksinim belirsizliği
+T04;PN-HD-020;Pompa, sensör, nozül, kart komponent araştırması ve numune;Satın Alma + Elektrik Müh.;15.01.2027;28.02.2027;T03;Seçilmiş komponent listesi;Pompa tipi kararı;Tedarik süresi
+T05;PN-HD-020;SolidWorks tasarımı, ilk BOM, ön maliyet;Ar-Ge Müh. (Mekanik);01.02.2027;15.03.2027;T04;Montaj + teknik resim, BOM R00, maliyet;Hedef maliyet kontrolü;—
+T06;PN-HD-020;Prototip üretimi ve fonksiyon/dayanım testleri;Üretim + Kalite;15.03.2027;30.04.2027;T05;Prototip, test raporu, HD-ASM R01;HD-ASM arayüz dondurma;Dozaj tekrarlanabilirliği
+T07;PN-HD-020;Uygunluk ön değerlendirmesi + pilot müşteri;Kalite + Satış;01.05.2027;30.06.2027;T06;Risk değerlendirmesi, pilot raporu;Üretime geçiş kararı;Saha geri bildirimi
+T08;PN-GT-100;Turnike mekanizması alım/yapım analizi ve GT-ASM şartnamesi;Ar-Ge Müh. (Mekanik);01.02.2027;31.03.2027;T03 (HD-ASM arayüzü);Karar raporu, şartname;Alım / yapım kararı;Mekanizma maliyeti
+T09;PN-GT-100;GT-ASM + EL-ASM tasarımı, HD-ASM entegrasyonu;Ar-Ge Müh. (Mekanik + Elektrik);01.04.2027;31.05.2027;T08, T06;Montaj, BOM, kontrol yazılım bloğu;Tasarım gözden geçirme;Acil tahliye çözümü
+T10;PN-GT-100;Prototip, çevrim ömrü ve acil tahliye testleri;Üretim + Kalite;01.06.2027;31.07.2027;T09;Prototip, test raporu, GT-ASM R01;GT-ASM dondurma;Çevrim ömrü
+T11;PN-BR-700;BR-ASM araştırma, şartname ve fonksiyon şeması;Ar-Ge Müh. (Mekanik);15.01.2027;15.03.2027;—;Şartname, su/kimyasal şeması;Motor/fırça konsept kararı;Islak ortam koruması
+T12;PN-BR-700;SolidWorks tasarımı, BOM, ön maliyet;Ar-Ge Müh. (Mekanik);15.03.2027;15.05.2027;T11;Montaj, BOM, maliyet;Hedef maliyet;—
+T13;PN-BR-700;Prototip ve temizleme/dayanım testleri;Üretim + Kalite;15.05.2027;31.07.2027;T12;Test raporu, BR-ASM R01;BR-ASM dondurma;Fırça aşınması
+T14;PN-BR-700-G;Üç modülün entegrasyon tasarımı (ortak şase + EL-ASM);Ar-Ge Müh. (Mekanik + Elektrik);01.08.2027;15.09.2027;T06, T10, T13;Entegre montaj, çok seviyeli BOM;Modülerlik gözden geçirme;Arayüz uyumsuzluğu
+T15;PN-BR-700-G;Prototip ve sistem testleri;Üretim + Kalite;15.09.2027;31.10.2027;T14;Prototip, test raporu;Pilot kararı;—
+T16;PN-BR-700-G;Pilot müşteri hazırlığı;Satış + Servis;01.11.2027;30.11.2027;T15;Pilot planı;Pilot onayı;—
+T17;PN-ST-200-G;ST-ASM (otomatik paspas) konsept, şartname, komponent;Ar-Ge Müh. (Mekanik + Elektrik);01.06.2027;31.08.2027;T10 (GT-ASM yükü sonrası);Şartname, komponent listesi;Otomatik dolum yöntemi kararı;Seviye ölçümü
+T18;PN-ST-200-G;ST-ASM tasarımı + GT/HD entegrasyonu;Ar-Ge Müh. (Mekanik);01.09.2027;31.10.2027;T17, T10;Montaj, BOM;Tasarım gözden geçirme;—
+T19;PN-ST-200-G;Prototip üretimi ve ilk testler;Üretim + Kalite;01.11.2027;30.11.2027;T18;Prototip, ön test raporu;Devam kararı;Islak alan elektrik güvenliği

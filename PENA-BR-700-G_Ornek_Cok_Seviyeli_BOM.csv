@@ -1,0 +1,50 @@
+﻿Seviye;Kalem no;Tanım;Tip (A/M/S);Miktar;Birim;Not
+0;PN-BR-700-G;BRUSH 700 Gate – taban fırçası + çift el dezenfeksiyon turnikesi (R00 taslak);Ürün;1;ad;"Ticari model; revizyon R00 = tasarım öncesi taslak"
+1;PNA-FR-0001;FR-ASM Paslanmaz şase ve gövde – BR-700-G;A;1;ad;Ürüne özgü entegrasyon şasesi
+2;PNP-KN-000101;Ana şase kaynaklı konstrüksiyon;M;1;ad;AISI 304 kutu profil
+2;PNP-SM-000102;Giriş rampası sacı;M;1;ad;Lazer + büküm
+2;PNP-TB-000103;Korkuluk boru montajı Ø42;M;2;ad;
+2;PNC-BG-000104;Ayarlı ayak M16, paslanmaz;S;6;ad;
+2;PNC-BG-000105;Bağlantı elemanı seti A2 (cıvata/somun/pul);S;1;set;
+1;PNA-BR-0001;BR-ASM Taban fırçalama modülü 700;A;1;ad;Ortak modül – BR-700, BR-700-B, LN-300/400
+2;PNP-SM-000201;Fırça teknesi;M;1;ad;Lazer + büküm + kaynak
+2;PNP-TM-000202;Fırça mili;M;4;ad;Talaşlı imalat – adet tasarımda doğrulanacak
+2;PNC-FR-000203;Silindirik taban fırçası L≈700 mm;S;4;ad;Kıl tipi doğrulanmadı
+2;PNC-MT-000204;Motor-redüktör (IP65 hedef);S;2;ad;Güç doğrulanmadı
+2;PNC-RL-000205;Paslanmaz flanşlı rulman yatak;S;8;ad;Örn. SKF F4BSS sınıfı (proje klasöründe CAD mevcut)
+2;PNP-SM-000206;Paslanmaz ızgara;M;1;ad;
+2;PNC-SN-000207;Adım algılama sensörü;S;1;ad;
+1;PNA-HD-0001;HD-ASM El dezenfeksiyon modülü (çift el);A;1;ad;HD-020 ile ortak – revizyon R01 hedefi
+2;PNA-HD-0002;Gövde ve çift el haznesi alt montajı;A;1;ad;
+3;PNP-SM-000301;Ön panel (çift hazne kesimli);M;1;ad;
+3;PNP-SM-000302;Arka gövde;M;1;ad;
+3;PNP-SM-000303;Damla tepsisi;M;1;ad;
+2;PNA-HD-0003;Dozaj ve püskürtme alt montajı;A;1;ad;
+3;PNC-PU-000311;Dozaj pompası 24 V DC;S;1;ad;Tip kararı açık (diyafram/peristaltik)
+3;PNC-NZ-000312;Püskürtme nozülü;S;4;ad;Adet doğrulanmadı
+3;PNC-HS-000313;Kimyasala dayanıklı hortum Ø6;S;2;m;
+3;PNC-HS-000314;Rakor seti;S;1;set;
+3;PNC-TK-000315;Kimyasal bidonu / tank 5–10 L;S;1;ad;
+2;PNC-SN-000321;IR el algılama sensörü;S;2;ad;
+2;PNC-EL-000322;PENA HD kontrol kartı;S;1;ad;Hazır kart veya PENA tasarımı – karar açık
+2;PNC-EL-000323;LED durum göstergesi;S;1;ad;
+1;PNA-GT-0001;GT-ASM Turnike ve geçiş kontrol modülü;A;1;ad;GT-100 ile ortak
+2;PNC-TR-000401;3 kollu turnike mekanizması;S;1;ad;Alım/yapım kararı T08
+2;PNP-SM-000402;Turnike gövde sacları;M;1;set;
+2;PNC-EL-000403;Kilit bobini 24 V;S;1;ad;
+2;PNC-SN-000404;Kol pozisyon sensörü;S;1;ad;
+2;PNC-EL-000405;Yön LED göstergesi;S;2;ad;
+1;PNA-FL-0001;FL-ASM Su ve kimyasal dozaj modülü;A;1;ad;
+2;PNC-VL-000501;"Solenoid valf 1/2"" 24 V";S;1;ad;
+2;PNC-CK-000502;Kimyasal enjektör / dozaj pompası;S;1;ad;DS opsiyonunda ayarlı dozaj pompası
+2;PNC-VL-000503;Filtre + çekvalf + basınç düşürücü;S;1;set;
+2;PNP-TB-000504;Paslanmaz sprey borusu (nozüllü);M;2;ad;
+2;PNC-HS-000505;Drenaj bağlantı seti;S;1;set;Çap doğrulanmadı
+1;PNA-EL-0001;EL-ASM Elektrik ve otomasyon modülü;A;1;ad;Ortak pano platformu
+2;PNP-SM-000601;Paslanmaz pano gövdesi (IP65 hedef);M;1;ad;
+2;PNC-PS-000602;Güç kaynağı 230 V AC / 24 V DC;S;1;ad;
+2;PNC-EL-000603;Kontrol ünitesi (PLC / PENA kartı);S;1;ad;
+2;PNC-EL-000604;Motor koruma / kontaktör;S;2;ad;
+2;PNC-EL-000605;Acil stop butonu;S;2;ad;
+2;PNC-CN-000606;Standart konnektör seti (M12);S;1;set;
+2;PNC-EL-000607;Kablo ve kablo kanalı seti;S;1;set;

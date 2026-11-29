@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PENA Makine – Ürün Geliştirme Kataloğu (PENA-PRJ-001)</title>
+<style>
+:root{--bg:#f4f4f5;--card:#fff;--line:#dcdcdf;--ink:#18181b;--ink2:#52525b;--ink3:#8a8a93;--dark:#27272a;--acc:#7a1426;--acc2:#a51e36;--accs:#f6e8eb;--ok:#2f6b3a;--oks:#e6f2e8;--warn:#8a5a00;--warns:#fbf1dc}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#111;color:#fff;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.12em;font-size:20px}.brand span{color:#e2475f}
+.hmeta{color:#b4b4bb;font-size:12px}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav{background:var(--dark);display:flex;overflow-x:auto;position:sticky;top:0;z-index:20}
+nav button{background:none;border:0;color:#d4d4d8;padding:12px 16px;font:inherit;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-bottom-color:#e2475f;background:#1c1c1f}
+main{max-width:1400px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:24px 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.sub{color:var(--ink2);margin:0 0 16px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:4px 10px;font-size:12px}
+header .btn.ghost{background:transparent;color:#fff;border-color:#555}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-top:3px solid var(--acc)}
+.kpi b{display:block;font-size:28px;line-height:1.1}.kpi span{color:var(--ink2);font-size:12.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.two{grid-template-columns:1fr 1fr}@media(max-width:900px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#ececee;font-size:12.5px;color:var(--ink2);font-weight:600;position:sticky;top:0}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;background:#ececee;color:var(--ink);margin:1px 3px 1px 0;font-weight:600}
+.tag.m{background:var(--dark);color:#fff}.tag.acc{background:var(--accs);color:var(--acc)}.tag.ok{background:var(--oks);color:var(--ok)}.tag.warn{background:var(--warns);color:var(--warn)}
+.cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);border-color:#bbb}
+.ph{height:190px;background:#fafafa;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.ph .noimg{color:var(--ink3);font-size:12px;text-align:center;padding:10px}
+.ph .prio{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:4px}
+.ph .refl{position:absolute;bottom:0;left:0;right:0;background:rgba(17,17,17,.72);color:#eee;font-size:10.5px;padding:3px 8px}
+.cb{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:4px}
+.code{font-family:Consolas,"Courier New",monospace;font-weight:700;color:var(--acc)}
+.cb .nm{font-weight:700}.cb .ds{color:var(--ink2);font-size:13px}
+.small{font-size:12px;color:var(--ink2)}
+.fam-h{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.fam-h b{font-size:16px}.fam-h span{color:var(--ink2)}
+input[type=text],input[type=url],select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+textarea{min-height:60px}
+label.f{display:block;font-size:12px;color:var(--ink2);margin:8px 0 2px;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input[type=text]{max-width:320px}
+dialog{border:0;border-radius:12px;padding:0;max-width:1100px;width:96vw;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{background:#111;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2}
+.dh .x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.db{padding:16px 18px;overflow:auto}
+.dgrid{display:grid;grid-template-columns:360px 1fr;gap:18px}@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+.kv>div{padding:6px 8px;border-bottom:1px solid var(--line)}.kv>div:nth-child(odd){background:#f7f7f8;color:var(--ink2);font-weight:600;font-size:12.5px}
+@media(max-width:600px){.kv{grid-template-columns:1fr}}
+ul.l{margin:4px 0;padding-left:18px}
+.note{background:var(--warns);border-left:4px solid #d39b1c;padding:8px 12px;border-radius:4px;font-size:13px;margin:10px 0}
+.note.acc{background:var(--accs);border-left-color:var(--acc)}
+.mod-flow{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.mod{border:2px solid var(--dark);border-radius:10px;padding:10px 12px;background:#fff;width:250px}
+.mod.p2{border-style:dashed}.mod h4{margin:0 0 4px;font-size:14px}.mod .c{font-family:Consolas,monospace;color:var(--acc);font-weight:700}
+.mod .uses{margin-top:6px;font-size:12px}
+.prod-root{background:#111;color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.prod-root img{height:80px;background:#fff;border-radius:6px}
+.matrix td.y{background:var(--acc);color:#fff;text-align:center;font-weight:700}
+.matrix td.n{text-align:center;color:#ccc}
+.matrix th.rot{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:Consolas,monospace}
+.matrix tr:hover td{outline:1px solid #f0c3cb}
+.cmp{display:grid;gap:0;border:1px solid var(--line);border-radius:8px;overflow:auto}
+.cmp table td:first-child{width:170px;background:#f7f7f8;font-weight:600;color:var(--ink2);font-size:12.5px}
+.cmp img{max-height:170px;max-width:100%}
+.diff{background:var(--accs)}
+.stg{display:flex;gap:2px;margin:6px 0}.stg i{flex:1;height:8px;background:#e4e4e7;border-radius:2px}.stg i.d{background:var(--acc)}.stg i.c{background:#e2475f}
+.gantt td{padding:4px 3px;font-size:12px}.gantt td.bar{background:var(--acc)}.gantt td.bar.p1{background:#7a1426}.gantt td.bar.p2{background:#3f3f46}.gantt td.bar.p3{background:#a1a1aa}.gantt td.bar.p4{background:#c2414f}.gantt td.bar.p5{background:#71717a}.gantt td.bar.pg{background:#18181b}
+.dec{color:var(--acc);font-weight:700}
+.bom td{font-size:12.5px}.bom .l0{font-weight:700;background:#ececee}.bom .l1{font-weight:700}
+.lvl{display:inline-block;width:22px;height:18px;line-height:18px;text-align:center;border-radius:3px;background:var(--dark);color:#fff;font-size:11px;margin-right:6px}
+.codebox{font-family:Consolas,monospace;font-size:20px;letter-spacing:.04em}
+.parse span{display:inline-block;margin:4px 6px 4px 0;padding:6px 10px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.parse span b{display:block;font-family:Consolas,monospace;color:var(--acc);font-size:16px}
+.hide{display:none!important}
+.toast{position:fixed;bottom:18px;right:18px;background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:99;opacity:0;transition:opacity .25s;max-width:420px}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--ink3);font-size:12px;padding:24px}
+@media print{nav,header .hbtns,.toolbar,.btn{display:none!important}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header>
+  <div class="brand">PENA<span>.</span> MAKİNE</div>
+  <div class="hmeta" id="hmeta"></div>
+  <div class="hbtns">
+    <button class="btn ghost sm" id="btnCsv">Ana veriyi CSV indir</button>
+    <button class="btn sm" id="btnExport">Görselleri Gömülü HTML Olarak Kaydet</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button class="x" id="dlgX" aria-label="Kapat">×</button></div><div class="db" id="dlgB"></div></dialog>
+<div class="toast" id="toast"></div>
+</div>
+<script id="pena-data" type="application/json">/*__DATA__*/</script>
+<script id="app-js">
+(function(){
+"use strict";
+const DATA_EL=document.getElementById('pena-data');
+const SHELL_HTML=document.getElementById('shell').outerHTML;
+let S=JSON.parse(DATA_EL.textContent);
+const LS='pena_catalog_state_'+S.buildId;
+try{const st=localStorage.getItem(LS); if(st){S=JSON.parse(st); S._local=true;}}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fam=k=>S.families.find(f=>f.key===k);
+const mod=c=>S.modules.find(m=>m.code===c);
+const opt=c=>S.options.find(o=>o.code===c);
+const model=c=>S.models.find(m=>m.code===c);
+const famKey=m=>m.family;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast('Tarayıcı belleği dolu: değişiklikleri kaybetmemek için "Görselleri Gömülü HTML Olarak Kaydet" ile dosyaya kaydedin.');}
+}
+function hasImg(m){return !!(m.ref&&m.ref.img)}
+function verified(m){return hasImg(m)&&/^Doğrulandı/.test(m.ref.verify||'')}
+function partial(m){return hasImg(m)&&/^Kısmen/.test(m.ref.verify||'')}
+function techMissing(m){return (m.techStatus||'')!=='Doğrulandı'}
+function img(m,cls){return hasImg(m)?`<img src="${m.ref.img}" alt="${esc(m.code)} referans görseli (${esc(m.ref.maker)})" loading="lazy">`:`<div class="noimg">Gerçek referans fotoğrafı yok<br>Fotoğraf eklemek için kartı açın</div>`}
+function modTags(list){return list.map(c=>`<span class="tag ${mod(c)&&mod(c).phase>1?'':'m'}" title="${esc(mod(c)?mod(c).name:c)}">${esc(c)}</span>`).join('')}
+function optTags(list){return list.length?list.map(c=>`<span class="tag acc" title="${esc(opt(c)?opt(c).name:c)}">${esc(c)}</span>`).join(''):'<span class="small">—</span>'}
+function verTag(m){if(!hasImg(m))return '<span class="tag warn">Fotoğraf yok</span>';if(verified(m))return '<span class="tag ok">Foto doğrulandı</span>';if(partial(m))return '<span class="tag warn">Foto kısmen eşleşiyor</span>';return '<span class="tag">Foto: '+esc(m.ref.verify||'?')+'</span>'}
+
+const TABS=[['dash','Yönetim Paneli'],['tree','Ürün Ağacı'],['cmp','Model Karşılaştırma'],['mod','Modüler Ürün Ağacı'],['dev','Ürün Geliştirme'],['std','Kodlama Standardı'],['bom','Örnek BOM'],['img','Görsel Referansları']];
+let cur='dash', famFilter='ALL', q='';
+function nav(){ $('#nav').innerHTML=TABS.map(([k,t])=>`<button data-k="${k}" class="${k===cur?'on':''}">${t}</button>`).join(''); }
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;render();window.scrollTo(0,0)});
+function render(){nav();const f={dash,tree,cmp,mods,dev,std,bom,imgs}[{dash:'dash',tree:'tree',cmp:'cmp',mod:'mods',dev:'dev',std:'std',bom:'bom',img:'imgs'}[cur]];$('#main').innerHTML='';f();}
+$('#hmeta').innerHTML=`${esc(S.doc.no)} · Rev ${esc(S.doc.rev)} · ${esc(S.doc.date)} · Ürün ağacı, kodlama standardı ve modüler ürün geliştirme sistemi`;
+$('#foot').innerHTML=`${esc(S.doc.company)} · Şirket içi Ar-Ge dokümanı · Rakip görselleri yalnızca iç araştırma amaçlıdır; kamuya açık kullanım için izin/lisans ayrıca değerlendirilmelidir.`+(S._local?' · <a href="#" id="rst">Yerel değişiklikleri sıfırla</a>':'');
+document.addEventListener('click',e=>{if(e.target.id==='rst'){e.preventDefault();if(confirm('Bu tarayıcıda kaydedilen değişiklikler silinsin mi?')){localStorage.removeItem(LS);location.reload();}}});
+
+/* ---------- PANEL ---------- */
+function dash(){
+  const M=S.models, prio=M.filter(m=>m.priority).sort((a,b)=>a.priority-b.priority);
+  const nV=M.filter(verified).length,nP=M.filter(partial).length,nNo=M.filter(m=>!hasImg(m)).length,nT=M.filter(techMissing).length;
+  const st={};M.forEach(m=>{const k=m.priority?'Ar-Ge planında (öncelikli)':(m.stage||'Konsept');st[k]=(st[k]||0)+1});
+  const usage=S.modules.map(md=>({md,n:M.filter(m=>m.modules.includes(md.code)).length})).sort((a,b)=>b.n-a.n);
+  const mx=Math.max(...usage.map(u=>u.n));
+  $('#main').innerHTML=`
+  <h1>Yönetim Paneli</h1><p class="sub">Başlangıç ürün portföyü tanımları. Hiçbir model henüz üretimde değildir; tüm teknik veriler doğrulanmamıştır.</p>
+  <div class="grid kpis">
+   <div class="kpi"><b>${S.families.length}</b><span>Ürün ailesi</span></div>
+   <div class="kpi"><b>${M.length}</b><span>Başlangıç modeli</span></div>
+   <div class="kpi"><b>${prio.length}</b><span>Geliştirme önceliği olan ürün</span></div>
+   <div class="kpi"><b>${S.modules.filter(m=>m.phase===1).length} + ${S.modules.filter(m=>m.phase>1).length}</b><span>Ortak modül (Faz 1 + sonraki faz)</span></div>
+   <div class="kpi"><b>${nV} / ${nP}</b><span>Fotoğrafı doğrulanan / kısmen eşleşen</span></div>
+   <div class="kpi"><b>${nNo}</b><span>Fotoğrafı olmayan model</span></div>
+   <div class="kpi"><b>${nT}</b><span>Teknik bilgisi doğrulanmamış model</span></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="panel"><h3 style="margin-top:0">Geliştirme önceliği</h3>
+    <table><tr><th>#</th><th>Model</th><th>Temel modüller</th><th>Aşama</th></tr>
+    ${prio.map(m=>`<tr><td><b>${m.priority}</b></td><td><a href="#" data-open="${m.code}" class="code">${m.code}</a><br><span class="small">${esc(m.name)}</span></td><td>${modTags(m.modules)}</td><td class="small">${esc(m.stage)}</td></tr>`).join('')}
+    </table></div>
+   <div class="panel"><h3 style="margin-top:0">Modül kullanım sayısı (kaç modelde)</h3>
+    ${usage.map(u=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span class="code" style="width:62px">${u.md.code}</span><div style="flex:1;background:#eee;border-radius:3px;height:16px"><div style="width:${u.n/mx*100}%;background:${u.md.phase===1?'var(--acc)':'#71717a'};height:16px;border-radius:3px"></div></div><b style="width:24px;text-align:right">${u.n}</b></div>`).join('')}
+    <p class="small">Bordo: Faz 1 temel/ortak modüller · Gri: sonraki faz modülleri (öneri)</p></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="panel"><h3 style="margin-top:0">Ürün geliştirme durumları</h3><table>${Object.entries(st).map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:right"><b>${v}</b></td></tr>`).join('')}</table></div>
+   <div class="panel"><h3 style="margin-top:0">Aileler</h3><table>${S.families.map(f=>`<tr><td class="code">${f.code}</td><td><b>${f.name}</b><br><span class="small">${esc(f.scope)}</span></td><td style="text-align:right"><b>${M.filter(m=>m.family===f.key).length}</b></td></tr>`).join('')}</table></div>
+  </div>
+  <div class="note acc" style="margin-top:14px"><b>Temel prensip:</b> 23 makine bağımsız tasarlanmaz. Önce üç teknoloji geliştirilir: HD-ASM (el dezenfeksiyonu), GT-ASM (turnike), BR-ASM + FL-ASM (motorlu fırça ve dozaj). Ticari ürünler bu modüllerin kombinasyonudur.</div>`;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openModel(a.dataset.open)}});
+
+/* ---------- ÜRÜN AĞACI ---------- */
+function tree(){
+  $('#main').innerHTML=`<h1>Görselli Ürün Ağacı</h1><p class="sub">Kartı açarak teknik ürün kartını görüntüleyin ve fotoğraf ekleyin/değiştirin. Görseller rakip ürünlere aittir; PENA ürünü değildir.</p>
+  <div class="toolbar"><div class="chips" id="fchips" style="margin:0"></div><input type="text" id="q" placeholder="Kod, ad, modül veya üretici ara…" value="${esc(q)}"><button class="btn ghost sm" id="addM">+ Yeni model ekle</button></div>
+  <div id="tlist"></div>`;
+  $('#fchips').innerHTML=[['ALL','Tümü']].concat(S.families.map(f=>[f.key,f.name])).map(([k,t])=>`<button class="chip ${famFilter===k?'on':''}" data-f="${k}">${t}</button>`).join('');
+  $('#fchips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;famFilter=b.dataset.f;tree()};
+  $('#q').oninput=e=>{q=e.target.value;drawList()};
+  $('#addM').onclick=addModel;
+  drawList();
+}
+function drawList(){
+  const qq=q.trim().toLowerCase();
+  let h='';
+  S.families.filter(f=>famFilter==='ALL'||f.key===famFilter).forEach(f=>{
+    const ms=S.models.filter(m=>m.family===f.key).filter(m=>!qq||[m.code,m.name,m.desc,m.modules.join(' '),m.ref.maker,m.ref.model].join(' ').toLowerCase().includes(qq));
+    if(!ms.length)return;
+    h+=`<div class="fam-h"><b>${f.name}</b><span class="code">${f.code}</span><span>${esc(f.scope)} · ${ms.length} model</span></div><div class="grid cards">`+
+    ms.map(m=>`<div class="card" data-open="${m.code}" tabindex="0">
+      <div class="ph">${img(m)}${m.priority?`<span class="prio">Öncelik ${m.priority}</span>`:''}${hasImg(m)?`<span class="refl">Referans: ${esc(m.ref.maker)}</span>`:''}</div>
+      <div class="cb"><span class="code">${m.code}</span><span class="nm">${esc(m.name)}</span><span class="ds">${esc(m.desc)}</span>
+      <span class="small"><b>Referans:</b> ${esc(m.ref.maker||'—')} – ${esc(m.ref.model||'—')}</span>
+      <div>${modTags(m.modules)}</div>
+      <div><span class="tag">${esc(m.priority?'Ar-Ge planında':m.stage)}</span>${verTag(m)}</div></div></div>`).join('')+`</div>`;
+  });
+  $('#tlist').innerHTML=h||'<p>Eşleşen model yok.</p>';
+}
+function addModel(){
+  const code=prompt('Yeni model kodu (PN-[AİLE]-[MODEL]-[VARYANT]), örn. PN-HD-050:');if(!code)return;
+  const c=code.trim().toUpperCase();
+  const mm=c.match(/^PN-([A-Z]{2})-(\d{3,4})(-[A-Z]{1,3})?$/);
+  if(!mm){alert('Kod PENA-STD-001 yapısına uymuyor. Örnek: PN-HD-050 veya PN-BR-700-G');return}
+  if(model(c)){alert('Bu kod zaten kullanılıyor (çakışma).');return}
+  if(!fam(mm[1])){alert('Aile kodu tanımlı değil: '+mm[1]+'. Yeni aile için standart güncellenmelidir.');return}
+  const name=prompt('Ticari ad:', fam(mm[1]).name.replace('PENA ','')+' '+mm[2]+(mm[3]||''))||c;
+  const desc=prompt('Kısa açıklama:','')||'';
+  S.models.push({code:c,family:mm[1],name,desc,modules:[],principle:'',std:[],options:[],ref:{maker:'',model:'',source:'',url:'',diff:'',verify:'Fotoğraf yok',note:'',file:''},priority:null,stage:'Konsept',techStatus:'Doğrulanmadı',dims:'Doğrulanmadı',notes:'Kullanıcı tarafından eklendi. Yeni ürün geliştirme kuralı (7 soru) değerlendirilmelidir.',applications:'',mech:[],elec:'',pump:'',sensors:'',material:'',water:'',power:'',make:[],buy:[],assembly:'',risks:[],tests:[]});
+  save();famFilter=mm[1];tree();openModel(c);
+}
+
+/* ---------- MODEL KARTI ---------- */
+function li(a){return a&&a.length?'<ul class="l">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'—'}
+function openModel(code){
+  const m=model(code);if(!m)return;const f=fam(m.family);
+  $('#dlgT').innerHTML=`<span class="code" style="color:#ff8a9c">${m.code}</span> · ${esc(m.name)} <span class="small" style="color:#aaa">– ${f.name}</span>`;
+  const r=m.ref;
+  $('#dlgB').innerHTML=`
+  <div class="note">Bu kart başlangıç portföy tanımıdır. Teknik durum: <b>${esc(m.techStatus)}</b>. Ölçü ve performans değerleri hedef/referanstır, PENA için doğrulanmamıştır.</div>
+  <div class="dgrid">
+   <div>
+    <div class="ph" style="height:300px;border:1px solid var(--line);border-radius:8px" id="pv">${img(m)}</div>
+    <p class="small" style="margin:6px 0">${hasImg(m)?`Görsel: <b>${esc(r.maker)}</b> – ${esc(r.model)}. Bu görsel PENA ürünü <b>değildir</b>; rakip referansıdır.`:'Referans fotoğrafı yok.'}</p>
+    <div class="panel" style="padding:12px">
+     <b>Fotoğraf yönetimi</b>
+     <label class="f">Fotoğraf seç / değiştir</label><input type="file" id="pf" accept="image/*">
+     <label class="f">Referans üretici</label><input type="text" id="pm" value="${esc(r.maker)}">
+     <label class="f">Referans model</label><input type="text" id="pmo" value="${esc(r.model)}">
+     <label class="f">Orijinal kaynak bağlantısı</label><input type="url" id="pu" value="${esc(r.url)}">
+     <label class="f">Kaynak açıklaması (katalog/sayfa)</label><input type="text" id="ps" value="${esc(r.source)}">
+     <label class="f">Doğrulama durumu</label><select id="pvs">${['Doğrulandı – kaynakta model adıyla eşleşiyor','Kısmen eşleşiyor','Doğrulanmadı','Fotoğraf yok'].map(o=>`<option ${(r.verify||'').startsWith(o.split(' ')[0])?'selected':''}>${o}</option>`).join('')}</select>
+     <label class="f">Görsel uygunluk notu</label><textarea id="pn">${esc(r.note||'')}</textarea>
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="psave">Kaydet</button>${hasImg(m)?'<button class="btn ghost sm" id="pdel">Fotoğrafı kaldır</button>':''}</div>
+     <p class="small">Dosya adı: ${esc(r.file||'—')}</p>
+    </div>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Ürün kimliği</h3>
+    <div class="kv"><div>Model kodu</div><div class="code">${m.code}</div><div>Ticari ad</div><div>${esc(m.name)}</div><div>Ürün ailesi</div><div>${f.name} (${f.code})</div><div>Açıklama</div><div>${esc(m.desc)}</div><div>Geliştirme durumu</div><div>${esc(m.stage)}${m.priority?` · <b class="dec">Öncelik ${m.priority}</b>`:''}</div></div>
+    <h3>Görsel referans</h3>
+    <div class="kv"><div>Referans üretici</div><div>${esc(r.maker||'—')}</div><div>Referans model</div><div>${esc(r.model||'—')}</div><div>Kaynak</div><div>${esc(r.source||'—')}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`:''}</div><div>Doğrulama</div><div>${esc(r.verify||'—')}</div><div>PENA hedefi ile fark</div><div>${esc(r.diff||'—')}</div></div>
+    <h3>Teknik bilgiler <span class="tag warn">doğrulanmadı</span></h3>
+    <div class="kv">
+     <div>Çalışma prensibi</div><div>${esc(m.principle)}</div>
+     <div>Kullanım alanları</div><div>${esc(m.applications)}</div>
+     <div>Standart fonksiyonlar</div><div>${li(m.std)}</div>
+     <div>Opsiyonlar</div><div>${m.options.length?m.options.map(c=>`<span class="tag acc">${c}</span> ${esc(opt(c)?opt(c).name:'')}`).join('<br>'):'—'}</div>
+     <div>Ana mekanik bileşenler</div><div>${li(m.mech)}</div>
+     <div>Elektrik ve otomasyon</div><div>${esc(m.elec)}</div>
+     <div>Pompa ve dozaj</div><div>${esc(m.pump)}</div>
+     <div>Sensörler</div><div>${esc(m.sensors)}</div>
+     <div>Malzeme</div><div>${esc(m.material)}</div>
+     <div>Ölçüler</div><div>${esc(m.dims)}</div>
+     <div>Su ve drenaj</div><div>${esc(m.water)}</div>
+     <div>Elektrik bağlantısı</div><div>${esc(m.power)}</div>
+    </div>
+    <h3>Üretim bilgileri</h3>
+    <div class="kv">
+     <div>Ortak modüller</div><div>${m.modules.map(c=>`<span class="tag m">${c}</span> ${esc(mod(c)?mod(c).name:'')}`).join('<br>')||'—'}</div>
+     <div>İmal edilecek parçalar</div><div>${li(m.make)}</div>
+     <div>Satın alınacak komponentler</div><div>${li(m.buy)}</div>
+     <div>Tahmini montaj yöntemi</div><div>${esc(m.assembly)}</div>
+     <div>Teknik riskler</div><div>${li(m.risks)}</div>
+     <div>Test ihtiyaçları</div><div>${li(m.tests)}</div>
+     <div>Notlar</div><div>${esc(m.notes||'—')}</div>
+    </div>
+   </div>
+  </div>`;
+  let pending=null;
+  $('#pf').onchange=e=>{const file=e.target.files[0];if(!file)return;resizeImg(file,900).then(d=>{pending={d,name:file.name};$('#pv').innerHTML=`<img src="${d}" alt="önizleme">`;toast('Önizleme hazır – kaydetmek için "Kaydet"e basın.')})};
+  $('#psave').onclick=()=>{
+    if(pending){r.img=pending.d;r.file=pending.name;}
+    r.maker=$('#pm').value.trim();r.model=$('#pmo').value.trim();r.url=$('#pu').value.trim();r.source=$('#ps').value.trim();r.verify=$('#pvs').value;r.note=$('#pn').value;
+    if(!r.img)r.verify='Fotoğraf yok';
+    save();toast('Kaydedildi: '+m.code);openModel(code);if(cur!=='dlg')render();
+  };
+  const pd=$('#pdel');if(pd)pd.onclick=()=>{if(!confirm('Fotoğraf kaldırılsın mı?'))return;delete r.img;r.verify='Fotoğraf yok';save();openModel(code);render();};
+  const d=$('#dlg');if(!d.open)d.showModal();$('#dlgB').scrollTop=0;
+}
+$('#dlgX').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+function resizeImg(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+
+/* ---------- KARŞILAŞTIRMA ---------- */
+let cmpSel=['PN-HD-020','PN-GT-100','PN-BR-700-G'];
+function cmp(){
+  const opts=c=>S.models.map(m=>`<option value="${m.code}" ${m.code===c?'selected':''}>${m.code} – ${esc(m.name)}</option>`).join('');
+  $('#main').innerHTML=`<h1>Model Karşılaştırma</h1><p class="sub">En fazla 4 model seçin. Bordo zeminli satırlar modeller arasında farklı olan değerlerdir; modül satırında yalnızca bir kısmında bulunan modüller vurgulanır.</p>
+  <div class="toolbar" id="csel">${cmpSel.map((c,i)=>`<select data-i="${i}" style="max-width:280px">${opts(c)}</select>`).join('')}
+  ${cmpSel.length<4?'<button class="btn ghost sm" id="cadd">+ Model ekle</button>':''}${cmpSel.length>2?'<button class="btn ghost sm" id="crem">− Son modeli çıkar</button>':''}</div><div class="cmp" id="ctab"></div>`;
+  $('#csel').onchange=e=>{const s=e.target.closest('select');if(s){cmpSel[+s.dataset.i]=s.value;cmp()}};
+  const a=$('#cadd');if(a)a.onclick=()=>{cmpSel.push(S.models.find(m=>!cmpSel.includes(m.code)).code);cmp()};
+  const r=$('#crem');if(r)r.onclick=()=>{cmpSel.pop();cmp()};
+  const ms=cmpSel.map(model);
+  const allMods=[...new Set(ms.flatMap(m=>m.modules))];
+  const row=(lab,fn,raw)=>{const vals=ms.map(fn);const dif=new Set(ms.map(m=>JSON.stringify(raw?raw(m):fn(m)))).size>1;return `<tr class="${dif?'diff':''}"><td>${lab}</td>${vals.map(v=>`<td>${v}</td>`).join('')}</tr>`};
+  $('#ctab').innerHTML=`<table><tr><th></th>${ms.map(m=>`<th><span class="code">${m.code}</span><br>${esc(m.name)}</th>`).join('')}</tr>
+  <tr><td>Fotoğraf (referans)</td>${ms.map(m=>`<td style="text-align:center">${img(m)}<div class="small">${esc(m.ref.maker||'')}</div></td>`).join('')}</tr>
+  ${row('Aile',m=>fam(m.family).name)}
+  ${row('Açıklama',m=>esc(m.desc))}
+  ${row('Çalışma prensibi',m=>esc(m.principle))}
+  ${row('Standart donanım',m=>li(m.std),m=>m.std)}
+  ${row('Opsiyonlar',m=>optTags(m.options),m=>m.options)}
+  ${row('Ortak modüller',m=>allMods.map(c=>m.modules.includes(c)?`<span class="tag ${ms.every(x=>x.modules.includes(c))?'m':'acc'}">${c}</span>`:`<span class="tag" style="opacity:.35;text-decoration:line-through">${c}</span>`).join(''),m=>m.modules)}
+  ${row('Sensörler',m=>esc(m.sensors))}
+  ${row('Pompa / dozaj',m=>esc(m.pump))}
+  ${row('Su ve drenaj',m=>esc(m.water))}
+  ${row('Elektrik',m=>esc(m.power))}
+  ${row('Ölçüler',m=>esc(m.dims))}
+  ${row('Geliştirme',m=>m.priority?`<b class="dec">Öncelik ${m.priority}</b> · ${esc(m.stage)}`:esc(m.stage))}
+  <tr><td>Farklar (modül bazında)</td>${ms.map(m=>{const own=m.modules.filter(c=>!ms.every(x=>x.modules.includes(c)));const miss=allMods.filter(c=>!m.modules.includes(c));return `<td class="small">${own.length?'<b>Ek modül:</b> '+own.join(', '):''}${miss.length?'<br><b>Bulunmayan:</b> '+miss.join(', '):''}${!own.length&&!miss.length?'Modül yapısı diğerleriyle aynı':''}</td>`}).join('')}</tr>
+  </table>`;
+}
+
+/* ---------- MODÜLER AĞAÇ ---------- */
+let modSel='PN-BR-700-G';
+function mods(){
+  const m=model(modSel);
+  $('#main').innerHTML=`<h1>Modüler Ürün Ağacı</h1><p class="sub">Bir model seçin: hangi standart modüllerden oluştuğunu ve aynı modülün kullanıldığı diğer ürünleri görün.</p>
+  <div class="toolbar"><select id="msel" style="max-width:360px">${S.models.map(x=>`<option value="${x.code}" ${x.code===modSel?'selected':''}>${x.code} – ${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="prod-root">${hasImg(m)?`<img src="${m.ref.img}" alt="">`:''}<div><span class="code" style="color:#ff8a9c;font-size:18px">${m.code}</span><br><b>${esc(m.name)}</b> – ${esc(m.desc)}<br><span class="small" style="color:#bbb">${m.modules.length} standart modül · ortak parça yaklaşımı</span></div></div>
+  <div class="mod-flow">${m.modules.map(c=>{const md=mod(c);const others=S.models.filter(x=>x.code!==m.code&&x.modules.includes(c));return `<div class="mod ${md.phase>1?'p2':''}"><span class="c">${c}</span> <span class="tag">${md.phase===1?'Faz 1':'Faz '+md.phase}</span><h4>${esc(md.name)}</h4><div class="small">${esc(md.desc)}</div><div class="uses"><b>Bu modülü kullanan diğer ${others.length} ürün:</b><br>${others.map(o=>`<a href="#" data-ms="${o.code}" class="code" style="font-size:12px">${o.code}</a>`).join(' · ')||'—'}</div></div>`}).join('')}</div>
+  <h2>Ortak modül matrisi (23 model × modül)</h2>
+  <div class="tw"><table class="matrix"><tr><th>Model</th>${S.modules.map(md=>`<th class="rot" title="${esc(md.name)}">${md.code}</th>`).join('')}<th>Modül sayısı</th></tr>
+  ${S.models.map(x=>`<tr><td><a href="#" data-ms="${x.code}" class="code">${x.code}</a> <span class="small">${esc(x.name)}</span></td>${S.modules.map(md=>x.modules.includes(md.code)?'<td class="y">●</td>':'<td class="n">·</td>').join('')}<td style="text-align:center"><b>${x.modules.length}</b></td></tr>`).join('')}
+  <tr><td><b>Kullanan model sayısı</b></td>${S.modules.map(md=>`<td style="text-align:center"><b>${S.models.filter(x=>x.modules.includes(md.code)).length}</b></td>`).join('')}<td></td></tr></table></div>
+  <div class="note">Faz 1 modülleri (HD, GT, BR, FL, EL, FR) ilk üç teknoloji ve ortak altyapıdır. BT, ST, HW, CW, CV sonraki fazlarda geliştirilecek modül sınıfı önerileridir. Benzersiz alt montaj numaraları (ör. PNA-HD-0001) PDM'de ayrıca yönetilir.</div>`;
+  $('#msel').onchange=e=>{modSel=e.target.value;mods()};
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ms]');if(a){e.preventDefault();modSel=a.dataset.ms;cur='mod';render();window.scrollTo(0,0)}});
+
+/* ---------- GELİŞTİRME ---------- */
+function dev(){
+  const prio=S.models.filter(m=>m.priority).sort((a,b)=>a.priority-b.priority);
+  $('#main').innerHTML=`<h1>Ürün Geliştirme</h1><p class="sub">İlk beş öncelikli ürün. 15 aşamalı geliştirme süreci; çubuk mevcut aşamayı gösterir. Görev eklemek için tablonun altındaki formu kullanın.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${prio.map(m=>{const d=S.dev[m.code]||{};const si=d.stageIndex||0;return `<div class="panel">
+   <div style="display:flex;gap:10px;align-items:center"><span class="prio" style="background:var(--acc);color:#fff;padding:2px 8px;border-radius:4px;font-weight:700">${m.priority}</span><a href="#" data-open="${m.code}" class="code">${m.code}</a><b>${esc(m.name)}</b></div>
+   <div class="stg">${S.stages.map((s,i)=>`<i class="${i<si?'d':i===si?'c':''}" title="${i+1}. ${esc(s)}"></i>`).join('')}</div>
+   <div class="kv" style="grid-template-columns:130px 1fr;font-size:13px">
+    <div>Mevcut aşama</div><div>${si+1}. ${esc(S.stages[si])} <select data-st="${m.code}" style="margin-top:4px;font-size:12px;padding:3px">${S.stages.map((s,i)=>`<option value="${i}" ${i===si?'selected':''}>${i+1}. ${esc(s)}</option>`).join('')}</select></div>
+    <div>Sonraki görev</div><div>${esc(d.next)}</div>
+    <div>Teknik eksikler</div><div>${li(d.gaps)}</div>
+    <div>Tedarik ihtiyaçları</div><div>${li(d.supply)}</div>
+    <div>Prototip</div><div>${esc(d.proto)}</div><div>Test</div><div>${esc(d.test)}</div>
+    <div>Hedef tarih</div><div><b>${esc(d.target)}</b></div>
+    <div>Modüller</div><div>${modTags(m.modules)}</div>
+   </div></div>`}).join('')}</div>
+  <h2>12 aylık geliştirme takvimi (Aralık 2026 – Kasım 2027)</h2>
+  <div class="tw"><table class="gantt"><tr><th>No</th><th>Ürün</th><th>Görev</th><th>Sorumlu</th><th>Başlangıç</th><th>Bitiş</th>${S.months.map(x=>`<th style="font-size:11px">${x}</th>`).join('')}</tr>
+  ${S.plan.map(t=>{const p=model(t.product);const cls=p&&p.priority?'p'+p.priority:'pg';return `<tr><td>${t.id}</td><td class="code" style="font-size:12px">${esc(t.product)}</td><td>${esc(t.task)}</td><td class="small">${esc(t.owner)}</td><td class="small">${esc(t.start)}</td><td class="small">${esc(t.end)}</td>${S.months.map((x,i)=>`<td class="${i>=t.m0&&i<=t.m1?'bar '+cls:''}"></td>`).join('')}</tr>`}).join('')}</table></div>
+  <h2>Görev detayları – ön koşullar, çıktılar, karar noktaları, riskler</h2>
+  <div class="tw"><table><tr><th>No</th><th>Görev</th><th>Ön koşul</th><th>Teslim edilecek çıktı</th><th>Karar noktası</th><th>Teknik risk</th></tr>
+  ${S.plan.map(t=>`<tr><td>${t.id}</td><td>${esc(t.task)}</td><td class="small">${esc(t.pre)}</td><td class="small">${esc(t.out)}</td><td class="small dec">${esc(t.dec)}</td><td class="small">${esc(t.risk)}</td></tr>`).join('')}</table></div>
+  <div class="panel" style="margin-top:14px"><b>Yeni geliştirme görevi ekle</b>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
+    <div><label class="f">Ürün</label><select id="nt_p">${['Genel'].concat(S.models.map(m=>m.code)).map(c=>`<option>${c}</option>`).join('')}</select></div>
+    <div style="grid-column:span 2"><label class="f">Görev</label><input type="text" id="nt_t"></div>
+    <div><label class="f">Sorumlu</label><input type="text" id="nt_o"></div>
+    <div><label class="f">Başlangıç ayı</label><select id="nt_a">${S.months.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
+    <div><label class="f">Bitiş ayı</label><select id="nt_b">${S.months.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
+    <div><label class="f">Ön koşul</label><input type="text" id="nt_pre"></div>
+    <div><label class="f">Çıktı</label><input type="text" id="nt_out"></div>
+   </div><button class="btn sm" id="nt_add" style="margin-top:10px">Görevi ekle</button></div>
+  <div class="note">Sorumlular rol bazında yazılmıştır; kişi atamaları proje yöneticisi tarafından yapılmalıdır. 20.01.2027 itibarıyla AB'de Makine Yönetmeliği (EU) 2023/1230 uygulanmaya başlar; uygunluk değerlendirmesi buna göre planlanmalıdır.</div>`;
+  $('#main').onchange=e=>{const s=e.target.closest('[data-st]');if(s){S.dev[s.dataset.st].stageIndex=+s.value;save();dev();}};
+  $('#nt_add').onclick=()=>{const t=$('#nt_t').value.trim();if(!t){alert('Görev adı girin');return}const a=+$('#nt_a').value,b=Math.max(a,+$('#nt_b').value);
+    const id='T'+String(S.plan.length+1).padStart(2,'0');
+    S.plan.push({id,product:$('#nt_p').value,task:t,owner:$('#nt_o').value||'—',start:S.months[a],end:S.months[b],pre:$('#nt_pre').value||'—',out:$('#nt_out').value||'—',dec:'—',risk:'—',m0:a,m1:b});save();dev();toast(id+' eklendi')};
+}
+
+/* ---------- KODLAMA STANDARDI ---------- */
+function std(){
+  $('#main').innerHTML=`<h1>PENA-STD-001 – Ürün ve Malzeme Kodlama Standardı</h1><p class="sub">Özet. Tam metin: <i>PENA-STD-001_Kodlama_Standardi.md</i>. Şirket içi standarttır; ISO/IEC sertifikalı bir standart değildir.</p>
+  <div class="panel"><b>Kod çözücü</b> – bir kod yazın:
+   <input type="text" id="cin" value="PN-BR-700-G/DS.RF" class="codebox" style="margin-top:6px"><div class="parse" id="cout"></div></div>
+  <h2>Kodlama seviyeleri (birbirinden ayrı yönetilir)</h2>
+  <div class="tw"><table><tr><th>#</th><th>Kimlik</th><th>Yapı</th><th>Örnek</th><th>Not</th></tr>
+  ${S.levels.map((l,i)=>`<tr><td>${i+1}</td><td><b>${esc(l[0])}</b></td><td class="code">${esc(l[1])}</td><td class="code">${esc(l[2])}</td><td class="small">${esc(l[3])}</td></tr>`).join('')}</table></div>
+  <div class="grid two" style="margin-top:14px"><div class="panel"><h3 style="margin-top:0">Aile kodları</h3><table>${S.families.map(f=>`<tr><td class="code">${f.code}</td><td>${f.name}</td><td class="small">${esc(f.scope)}</td></tr>`).join('')}</table></div>
+  <div class="panel"><h3 style="margin-top:0">Opsiyon kodları</h3><table>${S.options.map(o=>`<tr><td class="code">${o.code}</td><td>${esc(o.name)}</td><td class="small">${S.models.filter(m=>m.options.includes(o.code)).length} modelde opsiyon</td></tr>`).join('')}</table>
+  <p class="small">Standart donanım opsiyon olarak gösterilmez. Acil tahliye/zorunlu güvenlik fonksiyonları ücretli opsiyon değildir.</p></div></div>
+  <div class="grid two" style="margin-top:14px"><div class="panel"><h3 style="margin-top:0">Komponent kategori kodları (PNC-)</h3><table>${S.compCats.map(c=>`<tr><td class="code">${c[0]}</td><td>${esc(c[1])}</td></tr>`).join('')}</table></div>
+  <div class="panel"><h3 style="margin-top:0">İmalat parçası kategori kodları (PNP-)</h3><table>${S.partCats.map(c=>`<tr><td class="code">${c[0]}</td><td>${esc(c[1])}</td></tr>`).join('')}</table>
+  <h3>SolidWorks dosya adlandırma</h3><table>${S.swNames.map(c=>`<tr><td>${esc(c[0])}</td><td class="code" style="font-size:12px">${esc(c[1])}</td></tr>`).join('')}</table></div></div>
+  <h2>Uluslararası sistemlerle ilişki</h2>
+  <div class="grid two"><div class="panel"><b>IEC 81346 (referans tanımlama)</b><p class="small">${esc(S.intl.iec)}</p></div><div class="panel"><b>GS1 / GTIN</b><p class="small">${esc(S.intl.gs1)}</p></div></div>`;
+  const run=()=>{$('#cout').innerHTML=parseCode($('#cin').value)};$('#cin').oninput=run;run();
+}
+function parseCode(v){
+  v=v.trim().toUpperCase();let m;
+  if(m=v.match(/^PN-([A-Z]{2})-(\d{3,4})(?:-([A-Z]{1,3}))?(?:\/([A-Z.]+))?(?:\s*[–-]\s*R(\d{2}))?$/)){
+    const f=fam(m[1]);const base='PN-'+m[1]+'-'+m[2]+(m[3]?'-'+m[3]:'');const mo=model(base);
+    let h=`<span><b>PN</b>PENA Makine</span><span><b>${m[1]}</b>${f?f.name:'Tanımsız aile!'}</span><span><b>${m[2]}</b>Model / nominal sınıf</span>`;
+    if(m[3])h+=`<span><b>${m[3]}</b>Varyant (${({G:'Turnikeli (Gate)',B:'Çizme (Boot)',BG:'Çizme + turnike'})[m[3]]||'tanımlanmalı'})</span>`;
+    if(m[4])m[4].split('.').forEach(o=>{const oo=opt(o);const ok=mo&&mo.options.includes(o);h+=`<span><b>${o}</b>${oo?esc(oo.name):'Tanımsız opsiyon!'}${mo&&oo?(ok?' ✓ uyumlu':' ✗ bu modelde sunulmuyor'):''}</span>`});
+    if(m[5])h+=`<span><b>R${m[5]}</b>Teknik revizyon</span>`;
+    h+=`<div class="small" style="margin-top:6px">${mo?'Kayıtlı model: '+esc(mo.name)+' – '+esc(mo.desc):'⚠ Bu temel model kodu portföyde kayıtlı değil.'}</div>`;return h}
+  if(m=v.match(/^PNA-([A-Z]{2})-(\d{4})$/))return `<span><b>PNA</b>Alt montaj</span><span><b>${m[1]}</b>Modül sınıfı ${esc(mod(m[1]+'-ASM')?mod(m[1]+'-ASM').name:'?')}</span><span><b>${m[2]}</b>Sıra no</span>`;
+  if(m=v.match(/^PNP-([A-Z]{2})-(\d{6})$/)){const c=S.partCats.find(x=>x[0]===m[1]);return `<span><b>PNP</b>İmalat parçası</span><span><b>${m[1]}</b>${c?esc(c[1]):'Tanımsız kategori'}</span><span><b>${m[2]}</b>Sıra no (anlamsız)</span>`}
+  if(m=v.match(/^PNC-([A-Z]{2})-(\d{6})$/)){const c=S.compCats.find(x=>x[0]===m[1]);return `<span><b>PNC</b>Satın alınan komponent</span><span><b>${m[1]}</b>${c?esc(c[1]):'Tanımsız kategori'}</span><span><b>${m[2]}</b>Sıra no</span>`}
+  if(m=v.match(/^(20\d{2})-(\d{4})$/))return `<span><b>${m[1]}</b>Üretim yılı</span><span><b>${m[2]}</b>Yıl içi sıra – seri numarası</span>`;
+  return '<span class="small">Tanınmayan yapı. Örnekler: PN-GT-100 – R01 · PN-BR-700-G/DS.RF · PNA-HD-0001 · PNP-SM-000123 · PNC-PU-000045 · 2027-0001</span>';
+}
+
+/* ---------- BOM ---------- */
+function bom(){
+  const n={M:0,S:0,A:0};S.bom.forEach(b=>{if(n[b.type]!=null)n[b.type]++});
+  $('#main').innerHTML=`<h1>Örnek Çok Seviyeli BOM – PN-BR-700-G</h1><p class="sub">R00 taslak. Miktarlar ve komponent seçimleri tasarım aşamasında doğrulanacaktır. Tip: A = alt montaj, M = imalat parçası, S = satın alınan.</p>
+  <div class="grid kpis"><div class="kpi"><b>${n.A}</b><span>Alt montaj (A)</span></div><div class="kpi"><b>${n.M}</b><span>İmalat parçası (M)</span></div><div class="kpi"><b>${n.S}</b><span>Satın alınan kalem (S)</span></div><div class="kpi"><b>${S.bom.filter(b=>b.level===1).length}</b><span>Modül (seviye 1)</span></div></div>
+  <div class="tw" style="margin-top:14px"><table class="bom"><tr><th>Seviye</th><th>Kalem no</th><th>Tanım</th><th>Tip</th><th>Miktar</th><th>Birim</th><th>Not</th></tr>
+  ${S.bom.map(b=>`<tr class="l${b.level}"><td><span class="lvl">${b.level}</span></td><td class="code" style="padding-left:${8+b.level*16}px">${esc(b.no)}</td><td style="padding-left:${8+b.level*12}px">${esc(b.desc)}</td><td>${esc(b.type)}</td><td>${b.qty}</td><td>${esc(b.unit)}</td><td class="small">${esc(b.note)}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- GÖRSEL REFERANSLARI ---------- */
+function imgs(){
+  $('#main').innerHTML=`<h1>Görsel Referans Listesi</h1><p class="sub">Her model için kullanılan gerçek üretici görselinin kaynağı. Görseller HTML'e gömülüdür (internet gerekmez).</p>
+  <div class="note">Kaynak dosyalar: <b>Tanriver-Katalog.pdf</b> (TANRIVER/SANITTA katalogları, proje klasörü), <b>Hygiene-Stations.pdf</b> (HEIMEDT kataloğu), MOHN GmbH ve Elpress resmî web sayfaları (29.11.2026 erişim). Rakip görselleri iç Ar-Ge amaçlıdır; kamuya açık ticari kullanım için izin/lisans gerekir.</div>
+  <div class="tw"><table><tr><th>Görsel</th><th>PENA kodu</th><th>Dosya adı</th><th>Referans üretici</th><th>Referans ürün</th><th>Kaynak</th><th>Doğrulama</th><th>Fark / not</th></tr>
+  ${S.models.map(m=>`<tr><td style="width:90px">${hasImg(m)?`<img src="${m.ref.img}" style="max-width:80px;max-height:70px" alt="">`:'—'}</td><td><a href="#" data-open="${m.code}" class="code">${m.code}</a></td><td class="small">${esc(m.ref.file||'—')}</td><td>${esc(m.ref.maker||'—')}</td><td class="small">${esc(m.ref.model||'—')}</td><td class="small">${esc(m.ref.source||'')}${m.ref.url?`<br><a href="${esc(m.ref.url)}" target="_blank" rel="noopener">bağlantı</a>`:''}</td><td>${verTag(m)}</td><td class="small">${esc(m.ref.diff||'')}${m.ref.note?'<br>'+esc(m.ref.note):''}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- DIŞA AKTARMA ---------- */
+function exportHtml(){
+  const st=JSON.parse(JSON.stringify(S));delete st._local;st.exportedAt=new Date().toISOString();
+  const json=JSON.stringify(st).replace(/</g,'\\u003c');
+  const head=document.head.outerHTML;
+  const app=document.getElementById('app-js').textContent;
+  const html='<!DOCTYPE html>\n<html lang="tr">\n'+head+'\n<body>\n'+SHELL_HTML+'\n<script id="pena-data" type="application/json">'+json+'<\/script>\n<script id="app-js">'+app+'<\/script>\n</body>\n</html>';
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const d=new Date();a.download=`PENA_Urun_Gelistirme_Katalogu_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.html`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast('Gömülü görselli HTML hazırlandı ('+(blob.size/1048576).toFixed(1)+' MB)');
+}
+function exportCsv(){
+  const cols=[['Ürün kodu',m=>m.code],['Ürün ailesi',m=>fam(m.family).name],['Ticari ad',m=>m.name],['Ürün açıklaması',m=>m.desc],['Standart donanımlar',m=>m.std.join(' | ')],['Opsiyonlar',m=>m.options.join(', ')],['Ortak modüller',m=>m.modules.join(', ')],['Referans üretici',m=>m.ref.maker],['Referans model',m=>m.ref.model],['Fotoğraf dosyası',m=>m.ref.file],['Fotoğraf bağlantısı',m=>m.ref.url||m.ref.source],['Teknik durum',m=>m.techStatus],['Geliştirme aşaması',m=>m.priority?'Konsept (öncelik '+m.priority+')':'Konsept'],['Teknik notlar',m=>(m.notes||'')+' '+(m.ref.diff||'')]];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+cols.map(c=>q(c[0])).join(';')+'\r\n'+S.models.map(m=>cols.map(c=>q(c[1](m))).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='PENA_Urun_Ana_Veri_tarayici.csv';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+}
+$('#btnExport').onclick=exportHtml;$('#btnCsv').onclick=exportCsv;
+window.PENA={state:()=>S,render,openModel};
+render();
+})();
+</script>
+</body>
+</html>
